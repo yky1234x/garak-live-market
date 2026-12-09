@@ -27,6 +27,7 @@ html, body {
   display: none !important;
 }
 
+
 .world-stage {
   position: fixed;
   inset: 0;
@@ -40,6 +41,7 @@ html, body {
 .world-stage.ready {
   opacity: 1;
 }
+
 
 .hud-top,
 .hud-bottom,
@@ -66,6 +68,7 @@ body.is-entering .yoobaksa-fab {
   transform: translateY(16px);
   pointer-events: none;
 }
+
 
 .entrance-overlay {
   position: fixed;
@@ -239,6 +242,7 @@ body.is-entering .yoobaksa-fab {
   color: var(--muted);
 }
 
+
 .hud-top {
   position: fixed;
   top: 12px;
@@ -330,6 +334,7 @@ body.is-entering .yoobaksa-fab {
   font-weight: 800;
 }
 
+
 .hud-bottom {
   position: fixed;
   bottom: 20px;
@@ -376,6 +381,7 @@ body.is-entering .yoobaksa-fab {
   background: linear-gradient(135deg, #f5b95b, #d97706);
   color: #1c150c;
 }
+
 
 .stall-drawer {
   position: fixed;
@@ -480,6 +486,7 @@ body.is-entering .yoobaksa-fab {
   flex-direction: column;
   gap: 12px;
 }
+
 
 .product-card {
   display: grid;
@@ -673,6 +680,7 @@ body.is-entering .yoobaksa-fab {
   font-size: 11px;
   color: var(--muted);
 }
+
 
 .modal-backdrop {
   position: fixed;
@@ -912,6 +920,7 @@ body.is-entering .yoobaksa-fab {
   cursor: pointer;
 }
 
+
 .apt-controls {
   display: flex;
   flex-direction: column;
@@ -1121,6 +1130,7 @@ body.is-entering .yoobaksa-fab {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 
+
 .live-feed {
   position: fixed;
   left: 18px;
@@ -1154,6 +1164,7 @@ body.is-entering .yoobaksa-fab {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
 
 .yoobaksa-fab {
   position: fixed;
@@ -1221,6 +1232,7 @@ body.is-entering .yoobaksa-fab {
   font-weight: 700;
   cursor: pointer;
 }
+
 
 .brix-hero-card {
   padding: 14px 16px;
@@ -1450,6 +1462,7 @@ body.is-entering .yoobaksa-fab {
   .stall-drawer { width: calc(100vw - 24px); right: 12px; }
 }
 
+
 .opt-kg-meta {
   display: inline-block;
   font-size: 11px;
@@ -1595,6 +1608,7 @@ body.is-entering .yoobaksa-fab {
   }
 }
 
+
 .yoobaksa-speech-bubble {
   position: relative;
   display: flex;
@@ -1642,6 +1656,7 @@ body.is-entering .yoobaksa-fab {
   color: #fde68a;
   margin-bottom: 2px;
 }
+
 
 .shopper-hover-tip {
   position: fixed;
@@ -1705,6 +1720,7 @@ body.is-entering .yoobaksa-fab {
   opacity: 0.85;
 }
 
+
 body.modal-open .glass-pill,
 body.modal-open .dock-wrap,
 body.modal-open .feed-item,
@@ -1731,6 +1747,7 @@ body.modal-open #worldStage {
   -webkit-overflow-scrolling: touch;
   contain: layout style paint;
 }
+
 
 .cs-tabs {
   display: flex;
@@ -1778,6 +1795,7 @@ body.modal-open #worldStage {
   line-height: 1.45;
   flex: 1;
 }
+
 
 @media (max-width: 680px) {
   .hud-top {
@@ -1918,6 +1936,8 @@ body.modal-open #worldStage {
   }
 }
 
+
+
 .yoobaksa-shop-talk {
   margin: 12px 0 14px;
   border-radius: 16px;
@@ -1995,10 +2015,13 @@ body.modal-open #worldStage {
   flex-shrink: 0;
 }
 
+
 .glass-modal .card-tags,
 #productModalBody .card-tags {
   padding-right: 48px;
 }
+
+
 
 .entrance-card {
   max-width: 480px;
@@ -2116,6 +2139,8 @@ body.modal-open #worldStage {
   }
 }
 
+
+
 .entrance-danbi-svg {
   width: 100%;
   height: 100%;
@@ -2194,6 +2219,8 @@ body.modal-open #worldStage {
   0%, 92%, 100% { transform: scaleY(1); }
   95%           { transform: scaleY(0.12); }
 }
+
+
 
 .entrance-danbi-stage.is-photo-duo {
   height: auto !important;
@@ -2311,6 +2338,7 @@ body.modal-open #worldStage {
     padding: 14px 18px;
   }
 }
+
 
 .carousel-stage {
   min-height: 200px;
@@ -2451,6 +2479,7 @@ body.modal-open .yb-ask-btn {
   display: none;
 }
 
+
 @media (max-width: 600px) {
   .entrance-danbi-stage.is-photo-duo {
     padding: 8px 8px 10px !important;
@@ -2494,6 +2523,7 @@ body.modal-open .yb-ask-btn {
   }
 }
 
+
 .danbi-wave-hand {
   font-size: clamp(24px, 7.4vw, 36px);
   line-height: 1;
@@ -2510,6 +2540,7 @@ body.modal-open .yb-ask-btn {
     padding: 8px 14px !important;
   }
 }
+
 
 .entrance-card { max-height: 100dvh; }
 @media (max-width: 600px) and (max-height: 780px) {
@@ -2535,12 +2566,14 @@ body.modal-open .yb-ask-btn {
   .entrance-region-label { display: none; }
 }
 
+
 .world-stage, .world-stage canvas {
   touch-action: none;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
+
 
 body:has(.stall-drawer:not(.closed)) .yb-ask-btn,
 body:has(.stall-drawer:not(.closed)) .shopper-hover-tip,

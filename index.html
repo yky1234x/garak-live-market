@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noai, noimageai" />
+<meta name="copyright" content="가락시장 유박사 마켓" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>가락시장 유박사 마켓 (v2.4)</title>
+  <meta name="description" content="과일부터 수산·축산까지, 산지 직송 마켓 · 과일은 비파괴 당도 측정 선별 · 위례·하남 아파트 소분 공구" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="가락시장 유박사 마켓" />
+  <meta property="og:title" content="가락시장 유박사 마켓" />
+  <meta property="og:description" content="과일부터 수산·축산까지, 산지 직송 마켓 · 과일은 6년째 비파괴 당도 측정 선별" />
+  <meta property="og:url" content="https://yky1234x.github.io/garak-live-market/" />
+  <meta property="og:image" content="https://yky1234x.github.io/garak-live-market/images/og/og_share.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://yky1234x.github.io/garak-live-market/images/og/og_share.jpg?v=2" />
+  <meta name="theme-color" content="#16241d" />
+  <link rel="stylesheet" href="style.css?v=2.5l" />
+</head>
+<body class="is-entering">
+  
+  <div id="worldStage" class="world-stage" aria-label="가락시장 유박사 3D 산지 직송 마켓"></div>
+
+  
+  <div id="entranceOverlay" class="entrance-overlay">
+    <div class="entrance-card">
+      <div class="entrance-danbi-stage is-photo-duo" id="danbiWelcomeStage" title="눌러서 다음 단비 가족 인사 보기">
+        <div class="danbi-duo-grid">
+          <div class="danbi-photo-frame frame-left">
+            <img id="danbiSlideA" class="danbi-slide-img" src="images/danbi/danbi_01_trio_dino.jpg?v=2.1m" alt="단비와 강아지·고양이 환영 인사" />
+          </div>
+          <div class="danbi-photo-frame frame-right">
+            <img id="danbiSlideB" class="danbi-slide-img" src="images/danbi/danbi_02_trio_smile.jpg?v=2.1m" alt="단비 가족 다정한 인사" />
+          </div>
+        </div>
+        <div class="danbi-greet-bubble">
+          <span class="danbi-wave-hand">👋</span>
+          <span id="danbiGreetText">방문해 주셔서 감사해요! 단비·멍이·냥이가 반겨드려요!</span>
+        </div>
+        <div class="danbi-slide-dots" id="danbiSlideDots" aria-hidden="true"></div>
+        <span class="danbi-sparkle sp-1" aria-hidden="true">✨</span>
+        <span class="danbi-sparkle sp-2" aria-hidden="true">🐾</span>
+        <span class="danbi-sparkle sp-3" aria-hidden="true">🍎</span>
+      </div>
+      <div class="entrance-eyebrow">과일은 6년째 비파괴 당도 측정 선별</div>
+      <h1 class="entrance-title">가락시장 유박사 마켓</h1>
+      <p class="entrance-copy">
+        과일부터 수산·축산까지, 산지 직송 마켓
+      </p>
+      <div class="entrance-stats" id="entranceStats">오늘 선별 26종 · 실측 당도 12종 · 전국 택배 & 단지별 소분 공구</div>
+      <div class="entrance-region-row">
+        <label for="visitorRegionInput" class="entrance-region-label">어느 지역에서 오셨나요? (시·구 단위 기록)</label>
+        <input
+          id="visitorRegionInput"
+          class="glass-input"
+          type="text"
+          list="koreaRegionsList"
+          placeholder="예: 서울 송파구"
+        />
+        <datalist id="koreaRegionsList">
+          <option value="서울 송파구"></option>
+          <option value="서울 강남구"></option>
+          <option value="서울 서초구"></option>
+          <option value="서울 강동구"></option>
+          <option value="경기 하남시"></option>
+          <option value="경기 성남시 수정구"></option>
+          <option value="경기 성남시 분당구"></option>
+          <option value="경기 용인시 수지구"></option>
+          <option value="경기 수원시 영통구"></option>
+          <option value="인천 연수구"></option>
+          <option value="부산 해운대구"></option>
+          <option value="대구 수성구"></option>
+          <option value="대전 유성구"></option>
+          <option value="광주 서구"></option>
+          <option value="세종특별자치시"></option>
+        </datalist>
+      </div>
+      <div class="entrance-loader" id="entranceLoader" aria-hidden="true">
+        <div class="entrance-loader-bar"></div>
+        <span class="entrance-loader-text">가락시장 유박사 마켓을 정성껏 열고 있습니다...</span>
+      </div>
+      <button id="btnEnterMarket" class="entrance-btn is-loading" type="button" disabled>마켓 준비 중...</button>
+      <p class="entrance-sub">가락시장 유박사 마켓의 잔잔한 재즈 음악이 흐릅니다 (우상단에서 언제든 끄기·곡 변경 가능)</p>
+    </div>
+  </div>
+
+  
+  <header class="hud-top">
+    <div class="hud-group">
+      <button class="glass-pill brand-pill" id="btnOverview" type="button" title="전체 마켓 한눈에 보기">
+        <span class="live-dot"></span>
+        <strong>가락시장 유박사</strong>
+        <span class="sep">|</span>
+        <span id="dataDateBadge" class="sub">오늘의 마켓</span>
+      </button>
+      <button class="glass-pill" id="btnOpenAllDrawer" type="button">전체 매대</button>
+      <button class="glass-pill accent-pill" id="btnViewMode" type="button" title="중간 높이 쿼터뷰 / 3인칭 산책 시점 전환">🚶 산책 시점</button>
+      <button class="glass-pill" id="btnZoomOut" type="button" title="마켓 전체 축소 보기">➖ 축소</button>
+      <button class="glass-pill" id="btnZoomIn" type="button" title="마켓 확대 보기">➕ 확대</button>
+      <span class="glass-pill hint-pill" id="visitorCountPill">👥 19명 구경 중 · 🔥 오늘 주문 <strong id="liveOrderCount" style="color:#fde68a;">24</strong>건</span>
+    </div>
+
+    <div class="hud-center">
+      <div class="glass-pill hint-pill" id="cutoffText">바닥 클릭 이동 · 드래그 둘러보기 · 휠 확대/축소</div>
+    </div>
+
+    <div class="hud-group">
+      <button class="glass-pill accent-pill" id="btnOpenBulk" type="button" title="단체·정기 주문 상담 접수">📦 단체 주문</button>
+      <button class="glass-pill accent-pill" id="btnOpenPick" type="button">🌅 내일 예약·픽박스</button>
+      <button class="glass-pill accent-pill" id="btnOpenBrix" type="button">🍯 당도 기준표</button>
+      <button class="glass-pill" id="btnOpenCS" type="button">🏛️ 고객센터</button>
+      <button class="glass-pill" id="btnMood" type="button" title="아침 / 저녁 마켓 분위기 전환">🏮 저녁 마켓</button>
+      <button class="glass-pill" id="btnSound" type="button" title="매장 플레이리스트 켜기/끄기">🔇 소리 끄기</button>
+      <button class="glass-pill" id="btnNextTrack" type="button" title="다음 수노 매장 음악으로 넘기기">⏭️ 다음 곡</button>
+      <button class="glass-pill accent-pill" id="btnOpenApt" type="button">🏢 전국 아파트 공구</button>
+      <button class="glass-pill cart-pill" id="btnOpenCart" type="button">
+        🧺 내 주문서 <span class="badge-num" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  
+  <div id="liveFeed" class="live-feed" aria-live="polite"></div>
+
+  
+  <button id="btnYoobaksaChat" class="yoobaksa-fab" type="button">🧑‍🌾 유박사에게 물어보기</button>
+
+  
+  <nav class="hud-bottom" aria-label="마켓 코너 이동">
+    <div class="dock-wrap" id="zoneDock"></div>
+  </nav>
+
+  
+  <aside class="stall-drawer closed" id="stallDrawer" aria-label="선택된 코너 상품 매대">
+    <div class="drawer-head">
+      <div>
+        <h2 id="stallTitle" class="drawer-title">전체 실시간 매대</h2>
+        <p id="stallDesc" class="drawer-sub">사진을 누르면 상세 설명과 유박사 음성 안내를 보실 수 있습니다.</p>
+      </div>
+      <button class="icon-close" id="btnCloseDrawer" type="button" aria-label="서랍 닫기">✕</button>
+    </div>
+
+    <div class="drawer-tools">
+      <input id="searchInput" class="glass-input" type="search" placeholder="품목·산지 검색 (예: 사과, 딸기, 제주, 무료배송)" />
+      <button class="mini-chip" id="btnOnlyNew" type="button">신규만</button>
+    </div>
+
+    <div id="productGrid" class="drawer-grid"></div>
+  </aside>
+
+  
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <button class="icon-close modal-x" id="closeProductModal" type="button" aria-label="닫기">✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="aptModal" role="dialog" aria-modal="true">
+    <div class="glass-modal modal-xl">
+      <button class="icon-close modal-x" id="closeAptModal" type="button" aria-label="닫기">✕</button>
+      <h3 class="modal-title">🏢 전국 아파트 단지 소분·공동구매 맵</h3>
+      <p class="modal-sub">전국 어느 시·구의 아파트명이나 도로명 주소를 입력해도 단지 배치도가 자동 생성됩니다. (위례·하남 75단지는 빠른 선택 지원)</p>
+
+      <div class="apt-controls">
+        <div class="region-tabs">
+          <button class="mini-chip active" data-region="all" type="button">전체 (75)</button>
+          <button class="mini-chip" data-region="위례·송파" type="button">위례·송파 (12)</button>
+          <button class="mini-chip" data-region="위례·성남" type="button">위례·성남 (12)</button>
+          <button class="mini-chip" data-region="위례·하남" type="button">위례·하남 (9)</button>
+          <button class="mini-chip" data-region="하남·미사" type="button">하남·미사 (18)</button>
+          <button class="mini-chip" data-region="하남·감일" type="button">하남·감일 (12)</button>
+          <button class="mini-chip" data-region="하남·덕풍/신장" type="button">하남·덕풍/신장 (12)</button>
+        </div>
+        <div class="apt-search-bar">
+          <input id="aptAddressInput" class="glass-input" type="text" placeholder="도로명 주소 또는 아파트명 입력 (예: 감일 포웰시티, 위례 래미안)" />
+          <button class="btn-gold-sm" id="btnMatchApt" type="button">단지 찾기</button>
+        </div>
+      </div>
+
+      <div id="aptSelectorList" class="apt-selector-list"></div>
+
+      <div class="apt-split">
+        <div class="apt-blueprint">
+          <div class="bp-head">
+            <div>
+              <span id="aptRegionTag" class="tag tag-gold">위례</span>
+              <strong id="aptMapTitle" style="font-size:17px;margin-left:6px;">단지명</strong>
+              <div id="aptMapMeta" class="drawer-sub">주소</div>
+            </div>
+            <button class="btn-gold-sm" id="btnOpenNewPool" type="button">+ 소분 공구 열기</button>
+          </div>
+          <div id="blueprintStage" class="bp-stage"></div>
+        </div>
+
+        <div class="apt-pools-box">
+          <div class="bp-head">
+            <strong>이 단지의 소분 · 공동구매</strong>
+            <span id="poolCountBadge" class="tag tag-green">0건</span>
+          </div>
+          <div id="poolList" class="pool-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="newPoolModal" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <button class="icon-close modal-x" id="closeNewPoolModal" type="button" aria-label="닫기">✕</button>
+      <h3 class="modal-title">우리 아파트 동에서 소분 공구 열기</h3>
+      <p class="modal-sub" id="newPoolAptLabel">단지명</p>
+      <form id="newPoolForm" class="pool-form">
+        <label class="field-label" for="poolBuildingSelect">우리 동 선택</label>
+        <select id="poolBuildingSelect" class="glass-input"></select>
+        <label class="field-label" for="poolProductSelect">나눌 상품 선택</label>
+        <select id="poolProductSelect" class="glass-input"></select>
+        <label class="field-label" for="poolSplitSelect">몇 가구가 나눌까요?</label>
+        <select id="poolSplitSelect" class="glass-input">
+          <option value="2">2가구 반반 나누기 (추천)</option>
+          <option value="3">3가구 나누기</option>
+          <option value="4">4가구 나누기</option>
+        </select>
+        <label class="field-label" for="poolNoteInput">이웃에게 전할 한마디</label>
+        <input id="poolNoteInput" class="glass-input" type="text" placeholder="예: 10kg 너무 많아서 5kg씩 나누실 분 구해요!" />
+        <button class="btn-gold" type="submit">단지 맵에 소분 공구 올리기</button>
+      </form>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="cartModal" role="dialog" aria-modal="true">
+    <div class="glass-modal modal-lg">
+      <button class="icon-close modal-x" id="closeCartModal" type="button" aria-label="닫기">✕</button>
+      <h3 class="modal-title">🧺 가락시장 유박사 주문서</h3>
+      <p class="modal-sub">배송지 주소를 입력하면 해당 위례·하남 아파트 단지 맵으로 연결해 같이 나눌 이웃을 바로 찾을 수 있습니다.</p>
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <div id="cartSummary" class="cart-summary"></div>
+      <div class="address-box">
+        <label class="field-label" for="orderAddressInput">배송지 주소 (위례·하남 아파트명 또는 도로명 주소)</label>
+        <input id="orderAddressInput" class="glass-input" type="text" placeholder="예: 하남시 미사강변 센트럴자이 103동" />
+        <div id="matchedAptBanner" class="matched-banner hidden"></div>
+      </div>
+      <div class="cart-actions">
+        <button class="mini-chip" id="btnClearCart" type="button">비우기</button>
+        <button class="btn-gold" id="btnCopyOrder" type="button">📋 카톡·당근 주문서 복사하기</button>
+      </div>
+      <pre id="orderPreview" class="order-preview hidden"></pre>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="yoobaksaChatModal" role="dialog" aria-modal="true">
+    <div class="glass-modal">
+      <button class="icon-close modal-x" id="closeChatModal" type="button" aria-label="닫기">✕</button>
+      <h3 class="modal-title">🧑‍🌾 가락시장 유박사 자동 상담</h3>
+      <p class="modal-sub">궁금한 과일·당도·보관법·배송 마감·아파트 공구를 물어보시면 바로 답변해 드립니다.</p>
+      <div class="quick-q-row">
+        <button class="mini-chip quick-q" data-q="오늘 제일 달달한 과일 추천해줘" type="button">🍯 제일 달달한 과일?</button>
+        <button class="mini-chip quick-q" data-q="무료배송 상품 추천해줘" type="button">🚚 무료배송 추천</button>
+        <button class="mini-chip quick-q" data-q="위례 하남 아파트 반반 공구 방법" type="button">🏢 아파트 공구 방법</button>
+        <button class="mini-chip quick-q" data-q="오늘 몇시까지 주문해야 당일발송?" type="button">📦 당일발송 마감?</button>
+      </div>
+      <div id="chatLog" class="chat-log"></div>
+      <form id="chatForm" class="apt-search-bar" style="margin-top:10px;">
+        <input id="chatInput" class="glass-input" type="text" placeholder="예: 사과 추천해줘, 단감 당도, 고구마 보관법" />
+        <button class="btn-gold-sm" type="submit">질문</button>
+      </form>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="brixModal" role="dialog" aria-modal="true">
+    <div class="glass-modal modal-xl">
+      <button class="icon-close modal-x" id="closeBrixModal" type="button" aria-label="닫기">✕</button>
+      <h3 class="modal-title">🍯 가락시장 유박사 비파괴 당도(Brix) 실측 비교표</h3>
+      <p class="modal-sub">
+        경매 전 현장에서 비파괴 당도계(SUNFOREST H-100F 등)로 농가별 8~15알을 직접 측정해 <strong>최고 당도(소수점)와 평균 당도</strong>를 함께 확인한 농가만 선별합니다 (6년째 운영).
+      </p>
+
+      <div id="brixSceneGrid" class="brix-scene-grid"></div>
+
+      <div class="bp-head" style="margin-top:18px;">
+        <strong style="font-size:16px;color:#fde68a;">🔥 오늘 판매 상품별 브릭스 비교표 (시중 일반 vs 유박사 기준 vs 오늘 실측)</strong>
+        <span id="brixPassCount" class="tag tag-green">0종</span>
+      </div>
+      <p style="font-size:12px;color:#b6b1a6;margin:0 0 10px;">
+        ※ 생물 특성상 개체별 당도 차이가 있어 단일 숫자로 단정하지 않고 <strong>실측 최고치(소수점) · 평균치</strong>를 함께 안내합니다. 행을 클릭하면 해당 상품의 실측 사진과 가격을 바로 확인하실 수 있습니다.
+      </p>
+      <div id="brixCompareList" class="brix-cmp-list"></div>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="pickModal" role="dialog" aria-modal="true">
+    <div class="glass-modal modal-xl">
+      <button class="icon-close modal-x" id="closePickModal" type="button" aria-label="닫기">✕</button>
+      <h3 class="modal-title">🌅 내일 경매 예상 상품 & 유박사 픽 선주문</h3>
+      <p class="modal-sub">
+        전날 가격대만 예약해 두시면, 내일 아침 유박사가 경매장에서 직접 비파괴 당도를 실측해 가장 맛있는 농가로 골라 드립니다.<br />
+        <strong style="color:#6ee7b7;">✔ 내일 품목·실측 당도 확인 후 결제 (마음에 안 들면 결제 전 100% 무료 취소)</strong>
+      </p>
+
+      <div class="bp-head" style="margin-bottom:8px;">
+        <strong style="font-size:15px;color:#fde68a;">📊 최근 경매 기록 기반 · 내일 입고 예상 주요 품목</strong>
+        <span class="tag tag-green">매일 07:30 아침 예보 연동</span>
+      </div>
+      <div id="forecastGrid" class="forecast-grid"></div>
+
+      <div class="bp-head" style="margin:16px 0 8px;">
+        <strong style="font-size:15px;color:#fde68a;">🎁 유박사 픽 박스 3가지 가격대 선택</strong>
+        <span class="tag tag-gold">품절 걱정 ZERO</span>
+      </div>
+      <div class="pick-tier-grid" id="pickTierGrid">
+        <button type="button" class="pick-tier-card" data-tier="실속 픽 (1만 원대)">
+          <span class="tag">가성비</span>
+          <strong>실속 픽 · 1만 원대</strong>
+          <div class="pick-tier-ex">예: 대봉 5kg · 부유 단감 5kg · 황금향 등</div>
+          <div class="pick-tier-ship">택배비 3,000원 별도</div>
+        </button>
+        <button type="button" class="pick-tier-card active" data-tier="대표 픽 (2만 원대)">
+          <span class="tag tag-gold">가장 인기</span>
+          <strong>대표 픽 · 2만 원대</strong>
+          <div class="pick-tier-ex">예: 고당도 사과 · 제주 저농약 귤 · 샤인머스켓 등</div>
+          <div class="pick-tier-ship">실측 고당도 우선 배정</div>
+        </button>
+        <button type="button" class="pick-tier-card" data-tier="선물 픽 (3만 원대)">
+          <span class="tag tag-green">선물·대과</span>
+          <strong>선물 픽 · 3만 원대</strong>
+          <div class="pick-tier-ex">예: 대과 사과 5kg · 황금향 대박스 · 한라봉 등</div>
+          <div class="pick-tier-ship">선물·가족용 넉넉 구성</div>
+        </button>
+      </div>
+
+      <form id="pickReserveForm" class="pick-form">
+        <div class="pick-form-row">
+          <div>
+            <label class="field-label" for="pickLikeInput">좋아하는 과일 (선택)</label>
+            <input id="pickLikeInput" class="glass-input" type="text" placeholder="예: 아삭한 사과, 새콤달콤 귤, 단감" />
+          </div>
+          <div>
+            <label class="field-label" for="pickAvoidInput">피하고 싶은 과일 (선택)</label>
+            <input id="pickAvoidInput" class="glass-input" type="text" placeholder="예: 말랑한 홍시, 신맛 강한 과일" />
+          </div>
+        </div>
+        <label class="pick-check-row">
+          <input id="pickWeeklyCheck" type="checkbox" />
+          <span>매주 수요일 정기 받아보기 (「매주 수요일 유박사 픽」 안내 함께 받기)</span>
+        </label>
+        <button class="btn-gold" type="submit">📋 내일 유박사 픽 예약서 복사하기 (결제 전 무료취소)</button>
+      </form>
+      <pre id="pickPreview" class="order-preview hidden"></pre>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="giftModal" role="dialog" aria-modal="true">
+    <div class="glass-modal modal-lg">
+      <button class="icon-close modal-x" id="closeGiftModal" type="button" aria-label="닫기">✕</button>
+      <h3 class="modal-title">🎄 연말·크리스마스 선물세트 & B2B 대량 견적</h3>
+      <p class="modal-sub">
+        연말 감사 선물·기업 임직원 선물·사무실 간식·숙소 웰컴 과일까지! 비파괴 당도 실측을 통과한 고당도 과일로 안전 포장해 보내드립니다.
+      </p>
+
+      <div id="giftRecList" class="gift-rec-list"></div>
+
+      <form id="giftQuoteForm" class="pool-form" style="margin-top:14px;">
+        <label class="field-label" for="giftProductSelect">선물·납품 희망 품목</label>
+        <select id="giftProductSelect" class="glass-input"></select>
+        <div class="pick-form-row">
+          <div>
+            <label class="field-label" for="giftQtySelect">주문 수량 (박스)</label>
+            <select id="giftQtySelect" class="glass-input">
+              <option value="3">3박스 (가족·지인 선물)</option>
+              <option value="5" selected>5박스 (소규모 선물·사무실)</option>
+              <option value="10">10박스 (기업·거래처 선물)</option>
+              <option value="20">20박스 이상 (B2B 대량 협의)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="giftShipType">배송 방식</label>
+            <select id="giftShipType" class="glass-input">
+              <option value="한 곳 일괄 배송">한 곳 일괄 배송 (사무실·매장)</option>
+              <option value="개별 주소 각각 배송">개별 주소 각각 배송 (거래처·지인)</option>
+            </select>
+          </div>
+        </div>
+        <div id="giftEstimateBox" class="detail-info-box" style="margin:6px 0;"></div>
+        <input id="giftNoteInput" class="glass-input" type="text" placeholder="희망 도착일 / 보내는 분 표기 요청 (예: 12/20 도착, (주)○○ 드림)" />
+        <button class="btn-gold" type="submit">🎄 연말 선물 · B2B 견적 문의서 복사하기</button>
+      </form>
+      <pre id="giftPreview" class="order-preview hidden"></pre>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="csModal" role="dialog" aria-modal="true">
+    <div class="glass-modal modal-xl">
+      <button class="icon-close modal-x" id="closeCsModal" type="button" aria-label="닫기">✕</button>
+      <h3 class="modal-title">🏛️ 가락시장 유박사 고객센터</h3>
+      <p class="modal-sub">
+        파손 개당 적립 보상부터 포인트 확인, 친구 추천, 이벤트 참여, 기타 문의까지 한곳에서 편하게 접수하실 수 있습니다.
+      </p>
+
+      <div class="cs-tabs" id="csTabs">
+        <button type="button" class="mini-chip active" data-cs-tab="damage">📸 파손 신고</button>
+        <button type="button" class="mini-chip" data-cs-tab="bulk">🏢 단체·정기 주문</button>
+        <button type="button" class="mini-chip" data-cs-tab="points">💰 포인트 확인</button>
+        <button type="button" class="mini-chip" data-cs-tab="referral">🎁 친구 추천</button>
+        <button type="button" class="mini-chip" data-cs-tab="events">🎉 이벤트 참여</button>
+        <button type="button" class="mini-chip" data-cs-tab="inquiry">💬 기타 문의</button>
+      </div>
+
+      
+      <div class="cs-panel" data-cs-panel="damage">
+        <div class="detail-info-box" style="margin-bottom:12px;">
+          <strong style="color:#6ee7b7;">✔ 수령 다음 날까지 100% 개당 적립 보상</strong><br />
+          보통 생물은 24시간 이내만 가능하지만, 저희는 여유 있게 <strong>받으신 날 포함 다음 날까지</strong> 상품 사진과 운송장을 보내주시면 이상 있는 개수만큼 책임지고 개당 적립 보상해 드립니다. (도서 지역 제외)
+        </div>
+        <form id="csDamageForm" class="pick-form">
+          <div class="pick-form-row">
+            <div>
+              <label class="field-label" for="csDamageItem">주문 상품명</label>
+              <input id="csDamageItem" class="glass-input" type="text" placeholder="예: 거창 고제 대과 사과 5kg" required />
+            </div>
+            <div>
+              <label class="field-label" for="csDamageCount">파손·이상 개수</label>
+              <input id="csDamageCount" class="glass-input" type="text" placeholder="예: 2알 (총 14알 중)" required />
+            </div>
+          </div>
+          <label class="field-label" for="csDamagePhoto">상품·운송장 사진 미리보기 첨부 (선택)</label>
+          <input id="csDamagePhoto" class="glass-input" type="file" accept="image/*" />
+          <img id="csDamagePreviewImg" class="hidden" style="max-height:140px;border-radius:10px;object-fit:contain;background:#0d1217;margin-top:4px;" alt="첨부 미리보기" />
+          <label class="field-label" for="csDamageNote">상세 내용</label>
+          <input id="csDamageNote" class="glass-input" type="text" placeholder="예: 박스 모서리가 눌려 2알이 멍들었습니다" />
+          <button class="btn-gold" type="submit">📋 파손 보상 신고서 복사하기 (카톡·당근 전송)</button>
+        </form>
+        <pre id="csDamagePreview" class="order-preview hidden"></pre>
+      </div>
+
+      
+      <div class="cs-panel hidden" data-cs-panel="bulk">
+        <div class="detail-info-box" style="margin-bottom:12px;">
+          <strong style="color:#fde68a;">🏢 사무실·숙소·기업·가정 정기구독 & 단체 주문 전담 상담</strong><br />
+          비파괴 당도 실측 통과 농가 과일로 <strong>매주·격주 정기 배송</strong> 또는 <strong>5~100박스 이상 단체·선물 납품</strong>을 맞춤 구성해 드립니다. (세금계산서·현금영수증·보내는 분 표기·당도 리포트 동봉 지원)
+        </div>
+        <form id="csBulkForm" class="pick-form">
+          <div class="pick-form-row">
+            <div>
+              <label class="field-label" for="csBulkType">주문 유형</label>
+              <select id="csBulkType" class="glass-input">
+                <option value="기업·단체 대량 선물 (5~100박스+)">🎁 기업·단체 대량 선물 (5~100박스+)</option>
+                <option value="사무실·회사 정기 과일 납품">🏢 사무실·회사 정기 과일 납품</option>
+                <option value="숙소·펜션·카페 웰컴 과일 정기 납품">🏨 숙소·펜션·카페 웰컴 과일 정기 납품</option>
+                <option value="가정용 정기구독 (매주 수요일 유박사 픽)">📅 가정용 정기구독 (매주 수요일 유박사 픽)</option>
+                <option value="학교·어린이집·교회·동호회 단체 간식">🏫 학교·어린이집·교회·동호회 단체 간식</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="csBulkCycle">배송 주기 · 수량</label>
+              <select id="csBulkCycle" class="glass-input">
+                <option value="1회 단체 주문 (5~10박스)">1회 단체 주문 (5~10박스)</option>
+                <option value="1회 대량 주문 (20박스 이상)">1회 대량 주문 (20박스 이상)</option>
+                <option value="매주 1회 정기 배송 (월 4회)">매주 1회 정기 배송 (월 4회)</option>
+                <option value="격주 1회 정기 배송 (월 2회)">격주 1회 정기 배송 (월 2회)</option>
+                <option value="매월 1회 정기 배송">매월 1회 정기 배송</option>
+              </select>
+            </div>
+          </div>
+          <div class="pick-form-row">
+            <div>
+              <label class="field-label" for="csBulkBudget">박스당 희망 예산대</label>
+              <select id="csBulkBudget" class="glass-input">
+                <option value="1만~2만 원대 (실속 간식용)">1만~2만 원대 (실속 간식용)</option>
+                <option value="2만~3만 원대 (대표 인기 구성)" selected>2만~3만 원대 (대표 인기 구성)</option>
+                <option value="3만~5만 원대 (프리미엄 선물용)">3만~5만 원대 (프리미엄 선물용)</option>
+                <option value="유박사 맞춤 견적 요청">유박사 맞춤 견적 요청</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="csBulkShip">배송 방식</label>
+              <select id="csBulkShip" class="glass-input">
+                <option value="한 곳 일괄 배송 (사무실·매장)">한 곳 일괄 배송 (사무실·매장)</option>
+                <option value="개별 주소 각각 발송 (엑셀 주소록)">개별 주소 각각 발송 (엑셀 주소록)</option>
+              </select>
+            </div>
+          </div>
+          <label class="field-label" for="csBulkNote">희망 품목 · 첫 도착 희망일 · 요청사항</label>
+          <input id="csBulkNote" class="glass-input" type="text" placeholder="예: 사과·귤 위주, 12/18 첫 배송 희망, 세금계산서 발행 요청" />
+          <button class="btn-gold" type="submit">📋 단체·정기 주문 상담서 복사하기 (카톡·당근 전송)</button>
+        </form>
+        <pre id="csBulkPreview" class="order-preview hidden"></pre>
+      </div>
+
+      
+      <div class="cs-panel hidden" data-cs-panel="points">
+        <div class="cs-point-hero">
+          <div>
+            <div style="font-size:12px;color:#e2ddd2;">내 적립 예정 · 활동 포인트 (이 기기 기록)</div>
+            <div id="csMyPointsVal" style="font-size:28px;font-weight:900;color:#fde68a;">0 P</div>
+          </div>
+          <span class="tag tag-green">다음 주문 시 현금처럼 사용</span>
+        </div>
+        <div class="detail-info-grid" style="margin:12px 0;">
+          <div class="detail-info-box"><strong>📦 배송 파손 적립:</strong> 수령 다음 날까지 사진 접수 시 파손 개수만큼 개당 적립</div>
+          <div class="detail-info-box"><strong>🍯 맛 보장 적립:</strong> 월 1회, 1,000~2,000원 한도 적립 지원</div>
+          <div class="detail-info-box"><strong>🎁 친구 추천 적립:</strong> 내 추천 링크로 첫 주문 완료 시 적립 혜택 안내</div>
+        </div>
+        <button class="btn-gold" id="btnCheckPointInquiry" type="button">📋 내 적립금·포인트 정산 조회 요청 복사하기</button>
+        <pre id="csPointPreview" class="order-preview hidden"></pre>
+      </div>
+
+      
+      <div class="cs-panel hidden" data-cs-panel="referral">
+        <div class="detail-info-box" style="margin-bottom:12px;">
+          <strong style="color:#fde68a;">🎁 맛있는 고당도 과일, 이웃·친구에게 추천해 주세요!</strong><br />
+          아래 나만의 초대 링크를 카톡이나 아파트 단톡방에 공유하시면, 초대받은 분이 어떤 지역에서 들어왔는지 바로 연결됩니다.
+        </div>
+        <label class="field-label" for="csRefLinkInput">나만의 가락시장 유박사 초대 링크</label>
+        <div class="apt-search-bar" style="margin-bottom:10px;">
+          <input id="csRefLinkInput" class="glass-input" type="text" readonly />
+          <button class="btn-gold-sm" id="btnCopyRefLink" type="button">링크 복사</button>
+        </div>
+        <button class="btn-gold" id="btnCopyRefMsg" type="button">💬 카톡 친구 추천 초대장 문구 복사하기</button>
+        <pre id="csRefPreview" class="order-preview hidden"></pre>
+      </div>
+
+      
+      <div class="cs-panel hidden" data-cs-panel="events">
+        <div class="cs-event-grid">
+          <div class="cs-event-card">
+            <span class="tag tag-gold">진행 중</span>
+            <strong>📸 실측 당도·과일 후기 인증 이벤트</strong>
+            <p>받으신 과일 사진과 한 줄 후기를 남겨주시면 맛 보장 적립 혜택을 드립니다.</p>
+            <button type="button" class="btn-gold-sm cs-join-evt" data-evt="실측 당도·과일 후기 인증 이벤트">참여 신청서 복사</button>
+          </div>
+          <div class="cs-event-card">
+            <span class="tag tag-green">매주 수요일</span>
+            <strong>🌅 매주 수요일 유박사 픽 체험단</strong>
+            <p>원하는 가격대만 고르면 유박사가 당도 실측으로 골라주는 정기 체험 이벤트!</p>
+            <button type="button" class="btn-gold-sm cs-join-evt" data-evt="매주 수요일 유박사 픽 체험단">참여 신청서 복사</button>
+          </div>
+          <div class="cs-event-card">
+            <span class="tag">단지 공동구매</span>
+            <strong>🏢 우리 아파트 반장 합배 이벤트</strong>
+            <p>같은 동 이웃 3가구 이상 함께 주문하시면 반장님께 감사 혜택을 드립니다.</p>
+            <button type="button" class="btn-gold-sm cs-join-evt" data-evt="우리 아파트 반장 합배 이벤트">참여 신청서 복사</button>
+          </div>
+        </div>
+        <pre id="csEventPreview" class="order-preview hidden"></pre>
+      </div>
+
+      
+      <div class="cs-panel hidden" data-cs-panel="inquiry">
+        <form id="csInquiryForm" class="pick-form">
+          <label class="field-label" for="csInqType">문의 유형</label>
+          <select id="csInqType" class="glass-input">
+            <option value="배송·도착 일정 문의">배송 · 도착 일정 문의</option>
+            <option value="현금영수증·세금계산서">현금영수증 · 세금계산서</option>
+            <option value="대량·기업·B2B 납품 문의">대량 · 기업 · B2B 납품 문의</option>
+            <option value="유박사 위탁판매 교육생(1기) 문의">유박사 위탁판매 교육생(1기) 문의</option>
+            <option value="기타 일반 문의">기타 일반 문의</option>
+          </select>
+          <label class="field-label" for="csInqText">문의 내용</label>
+          <textarea id="csInqText" class="glass-input" rows="3" placeholder="궁금하신 내용을 편하게 적어주세요." required></textarea>
+          <button class="btn-gold" type="submit">📋 문의서 복사하기 (카톡·당근 바로 전송)</button>
+        </form>
+        <pre id="csInqPreview" class="order-preview hidden"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <div id="shopperHoverTip" class="shopper-hover-tip hidden" aria-hidden="true"></div>
+  <audio id="bgmAudio" src="audio/playlist/suno_01_sakura_teacup_jazz.mp3" preload="none"></audio>
+
+  <script src="vendor/three.min.js?v=2.1"></script>
+  <script src="data/market_data.js?v=2.5a"></script>
+  <script src="data/real_media_map.js?v=2.5a"></script>
+  <script src="data/slide_types.js?v=2.5a"></script>
+  <script src="product_content.js?v=2.4j"></script>
+  <script src="apartments.js?v=2.1"></script>
+  <script src="world3d.js?v=2.5l"></script>
+  <script src="app.js?v=2.5l"></script>
+<div style="margin:24px 12px 90px;padding:10px 12px;font-size:11px;line-height:1.5;color:#8b8578;text-align:center;">© 가락시장 유박사 마켓 · 이 사이트의 화면 구성·문구·사진·음성·데이터는 저작권법과 부정경쟁방지법의 보호를 받습니다. 무단 복제·전재·재배포, 크롤링·AI 분석을 통한 유사 서비스 제작을 금지합니다.</div>
+</body>
+</html>

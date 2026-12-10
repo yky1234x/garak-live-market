@@ -2797,3 +2797,41 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
   font-size: 16px;
   cursor: pointer;
 }
+
+#productModalBody .scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #1f2937;
+  background: rgba(253, 230, 138, 0.92);
+  border: 2px solid #f59e0b;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  text-shadow: none;
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  white-space: nowrap;
+  animation: cueBounce 1.6s ease-in-out infinite;
+}
+#productModalBody.voice-playing .scroll-cue:not(.cue-hidden) {
+  animation: cueBounce 1.1s ease-in-out infinite;
+}
+#productModalBody .scroll-cue.cue-hidden {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+@keyframes cueBounce {
+  0%, 100% { transform: translate(-50%, 0); opacity: 1; }
+  50% { transform: translate(-50%, 6px); opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #productModalBody .scroll-cue { animation: none; }
+}

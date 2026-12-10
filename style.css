@@ -2712,3 +2712,39 @@ body.modal-open .shopper-hover-tip {
 @media (prefers-reduced-motion: reduce) {
   #productModalBody.voice-playing .scroll-cue:not(.cue-hidden) { animation: none; opacity: 0.25; }
 }
+
+.product-card.is-soldout .card-thumb { filter: grayscale(1) brightness(0.7); }
+.product-card.is-soldout .card-opt-price { text-decoration: line-through; opacity: 0.6; }
+.card-thumb-wrap { position: relative; }
+.soldout-stamp {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: rgba(220, 38, 38, 0.92);
+  border-radius: 6px;
+  text-align: center;
+  line-height: 1.2;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+.soldout-stamp small { display: block; font-size: 10px; font-weight: 600; }
+.tag.tag-soldout { background: rgba(220, 38, 38, 0.18); color: #fca5a5; border-color: rgba(220, 38, 38, 0.5); }
+.soldout-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(220, 38, 38, 0.55);
+  border-radius: 12px;
+  color: #fecaca;
+  font-size: 12.5px;
+}
+.soldout-banner strong { color: #fff; font-size: 14px; }
+.soldout-banner .mini-chip { align-self: flex-start; margin-top: 4px; }
+button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.6); }

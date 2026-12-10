@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://yky1234x.github.io/garak-live-market/images/og/og_share.jpg?v=2" />
   <meta name="theme-color" content="#16241d" />
-  <link rel="stylesheet" href="style.css?v=2.6e" />
+  <link rel="stylesheet" href="style.css?v=2.6k" />
 </head>
 <body class="is-entering">
   
@@ -237,13 +237,28 @@
     <div class="glass-modal modal-lg">
       <button class="icon-close modal-x" id="closeCartModal" type="button" aria-label="닫기">✕</button>
       <h3 class="modal-title">🧺 가락시장 유박사 주문서</h3>
-      <p class="modal-sub">배송지 주소를 입력하면 해당 위례·하남 아파트 단지 맵으로 연결해 같이 나눌 이웃을 바로 찾을 수 있습니다.</p>
+      <p class="modal-sub">전국 어디서나 주문하실 수 있어요. 아래를 채우고 주문서를 복사해 카톡·당근 대화창에 붙여 보내 주세요.</p>
+      <div class="member-notice" id="memberNotice">
+        <strong>📌 주문 전에 꼭! 회원 가입이 먼저예요</strong>
+        <span>주문은 온라인 주문 접수처에서 처리돼요. 접수처에 <b>회원 가입이 되어 있어야 주문이 접수</b>됩니다. 가입이 안 되어 있으면 주문이 접수되지 않아, <b>품절이 빠른 상품은 구매하지 못할 수 있어요.</b> 미리 가입해 두세요.</span>
+        <a class="btn-gold-sm hidden" id="memberSignupLink" href="#" target="_blank" rel="noopener">회원 가입하러 가기 →</a>
+        <label class="member-check"><input type="checkbox" id="memberCheck" /> 회원 가입을 마쳤어요</label>
+      </div>
       <div id="cartItemsList" class="cart-items-list"></div>
       <div id="cartSummary" class="cart-summary"></div>
-      <div class="address-box">
-        <label class="field-label" for="orderAddressInput">배송지 주소 (위례·하남 아파트명 또는 도로명 주소)</label>
-        <input id="orderAddressInput" class="glass-input" type="text" placeholder="예: 하남시 미사강변 센트럴자이 103동" />
+      <div class="order-form">
+        <label class="field-label" for="orderNameInput">받는 분 이름</label>
+        <input id="orderNameInput" class="glass-input" type="text" autocomplete="name" placeholder="예: 홍길동" />
+        <label class="field-label" for="orderPhoneInput">연락처</label>
+        <input id="orderPhoneInput" class="glass-input" type="tel" autocomplete="tel" placeholder="예: 010-1234-5678" />
+        <label class="field-label" for="orderAddressInput">받는 주소 (도로명 또는 지번)</label>
+        <input id="orderAddressInput" class="glass-input" type="text" autocomplete="street-address" placeholder="예: 서울시 송파구 ○○로 12" />
         <div id="matchedAptBanner" class="matched-banner hidden"></div>
+        <label class="field-label" for="orderAddress2Input">상세 주소</label>
+        <input id="orderAddress2Input" class="glass-input" type="text" placeholder="예: 101동 1203호" />
+        <label class="field-label" for="orderMemoInput">배송 요청사항 (선택)</label>
+        <input id="orderMemoInput" class="glass-input" type="text" placeholder="예: 문 앞에 놓아 주세요" />
+        <p class="order-privacy">입력하신 정보는 이 화면에서 주문서를 만드는 데만 쓰이고, 저장되거나 어디로도 전송되지 않아요.</p>
       </div>
       <div class="cart-actions">
         <button class="mini-chip" id="btnClearCart" type="button">비우기</button>
@@ -588,7 +603,7 @@
   <script src="product_content.js?v=2.6h"></script>
   <script src="apartments.js?v=2.1"></script>
   <script src="world3d.js?v=2.5o"></script>
-  <script src="app.js?v=2.6j"></script>
+  <script src="app.js?v=2.6k"></script>
 <div style="margin:24px 12px 90px;padding:10px 12px;font-size:11px;line-height:1.5;color:#8b8578;text-align:center;">© 가락시장 유박사 마켓 · 이 사이트의 화면 구성·문구·사진·음성·데이터는 저작권법과 부정경쟁방지법의 보호를 받습니다. 무단 복제·전재·재배포, 크롤링·AI 분석을 통한 유사 서비스 제작을 금지합니다.</div>
 </body>
 </html>

@@ -2672,3 +2672,17 @@ body.modal-open .shopper-hover-tip {
   border: 1px solid rgba(16, 185, 129, 0.35);
   border-radius: 10px;
 }
+
+#voiceQuietAsk.voice-quiet-ask {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 150px;
+  z-index: 100000;
+  width: min(92vw, 420px);
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(15, 23, 42, 0.97);
+  border: 1px solid rgba(250, 204, 21, 0.7);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}

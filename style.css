@@ -2686,3 +2686,29 @@ body.modal-open .shopper-hover-tip {
   border: 1px solid rgba(250, 204, 21, 0.7);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
 }
+
+.carousel-stage { position: relative; }
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  font-size: 30px;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.4s;
+}
+#productModalBody.voice-playing .scroll-cue:not(.cue-hidden) {
+  animation: cueBlink 1.9s ease-in-out infinite;
+}
+@keyframes cueBlink {
+  0%, 100% { opacity: 0.1; transform: translate(-50%, 0); }
+  50% { opacity: 0.4; transform: translate(-50%, 7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #productModalBody.voice-playing .scroll-cue:not(.cue-hidden) { animation: none; opacity: 0.25; }
+}

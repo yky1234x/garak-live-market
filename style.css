@@ -2641,3 +2641,34 @@ body.modal-open .shopper-hover-tip {
 .pack-hint.pack-ok { color: #fde68a; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.3); }
 .pack-note { margin-top: 6px; font-size: 12px; color: #cbd5e1; font-weight: 400; }
 .pack-note.pack-ok { color: #fde68a; font-weight: 600; }
+
+.taste-note {
+  margin: 0 0 8px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #fde68a;
+  background: rgba(250, 204, 21, 0.09);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 10px;
+}
+.opt-taste-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  font-size: 11px;
+  color: #1f2937;
+  background: #fde68a;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.after-order-note {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #d1fae5;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 10px;
+}

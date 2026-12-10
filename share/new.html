@@ -22,24 +22,26 @@
 <meta name="theme-color" content="#16241d" />
 <style>
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;font-family:"Malgun Gothic",sans-serif;background:radial-gradient(circle at 30% 0%,#2f4a3a,#0d1612 70%);color:#fffbeb;display:flex;flex-direction:column;align-items:center;padding:18px}
+body{min-height:100vh;font-family:"Malgun Gothic",sans-serif;background:radial-gradient(circle at 30% 0%,#2f4a3a,#0d1612 70%);color:#fffbeb;display:flex;flex-direction:column;align-items:center;padding:12px 14px}
 main{width:100%;max-width:460px}
-.thumb{width:100%;max-height:34dvh;object-fit:cover;border-radius:18px;border:2px solid #f5b95b;display:block;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-h1{font-size:25px;line-height:1.3;margin:14px 0 6px;word-break:keep-all}
-.lead{font-size:16px;line-height:1.55;color:#e7e0c8;word-break:keep-all}
+.thumb{width:100%;max-height:27dvh;object-fit:cover;border-radius:18px;border:2px solid #f5b95b;display:block;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+h1{font-size:clamp(19px,6vw,24px);line-height:1.3;margin:6px 0 4px;white-space:nowrap}
+.mascot{font-size:13.5px;color:#fde68a;text-align:center;margin-top:7px;line-height:1.4;word-break:keep-all}
+.lead{font-size:14.5px;line-height:1.5;color:#e7e0c8;word-break:keep-all}
 .lead strong{color:#fde68a}
-ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:9px}
-li{background:rgba(255,255,255,.07);border:1px solid rgba(245,185,91,.35);border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.45;word-break:keep-all}
+ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+li{background:rgba(255,255,255,.07);border:1px solid rgba(245,185,91,.35);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4;word-break:keep-all}
 li b{color:#fde68a}
-.cta{display:block;margin:14px 0 4px;text-align:center;text-decoration:none;font-size:18px;font-weight:800;color:#1c1917;background:linear-gradient(180deg,#f8c35f,#e08a12);padding:16px;border-radius:999px;margin-top:6px}
-@media (max-height:640px){.lead{display:none}h1{font-size:22px}.thumb{max-height:26dvh}}
-.small{text-align:center;font-size:12px;color:#a8a08a;margin-top:12px}
+.cta{display:block;margin:14px 0 4px;text-align:center;text-decoration:none;font-size:18px;font-weight:800;color:#1c1917;background:linear-gradient(180deg,#f8c35f,#e08a12);padding:13px;border-radius:999px;margin-top:8px}
+@media (max-height:700px){.lead{display:none}.thumb{max-height:22dvh}}
+.small{text-align:center;font-size:11.5px;color:#a8a08a;margin-top:8px}
 </style>
 </head>
 <body>
 <main>
   <img class="thumb" src="../images/og/og_new.jpg?v=2" alt="가락시장 유박사 마켓" />
-  <h1>처음 오셨나요?<br>환영해요 🍎</h1>
+  <p class="mascot">👧 사진 속 아이는 가락시장 유박사 마켓 마스코트 <b>단비</b>예요</p>
+  <h1>처음 오셨나요? 환영해요 🍎</h1>
   <p class="lead">가락시장 유박사가 <strong>6년째 당도를 직접 재서</strong> 고른 과일을 소개해요.</p>
 
   <a class="cta" href="../?utm_source=share&amp;utm_medium=sns&amp;utm_campaign=new">🍎 마켓 구경하러 가기</a>
@@ -47,7 +49,7 @@ li b{color:#fde68a}
     <li>🍯 과일은 비파괴 당도계로 <b>직접 실측</b>한 물량만</li>
     <li>📦 선별을 통과한 <b>농장 박스 그대로 공개</b></li>
     <li>🚚 산지 직송 · 발송 안내는 상품마다 확인</li>
-    <li>👧 마켓 안에서 단비·냥이·멍이·유박사를 만나 보세요</li>
+    <li>👧 마켓 안에서 마스코트 단비와 냥이·멍이·유박사를 만나 보세요</li>
   </ul>
   <p class="small">가락시장 유박사 마켓 · 과일부터 수산·축산까지, 산지 직송 마켓</p>
 </main>

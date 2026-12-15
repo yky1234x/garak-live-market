@@ -3591,4 +3591,13 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
     bottom: 132px !important;
     max-width: calc(100vw - 170px) !important;
   }
+  .yoobaksa-fab {
+    bottom: 88px !important;
+  }
+}
+
+.option-item > span:last-child,
+.option-item strong,
+.pd-link-btn {
+  white-space: nowrap;
 }

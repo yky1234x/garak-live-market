@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="garak-build" content="744affe12f" />
+<meta name="garak-build" content="047d1bc7f8" />
 <meta name="robots" content="noai, noimageai" />
 <meta name="copyright" content="가락시장 유박사 마켓" />
   <meta charset="UTF-8" />
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://yky1234x.github.io/garak-live-market/images/og/og_share.jpg?v=2" />
   <meta name="theme-color" content="#16241d" />
-  <link rel="stylesheet" href="style.css?v=744affe12f" />
+  <link rel="stylesheet" href="style.css?v=047d1bc7f8" />
 </head>
 <body class="is-entering">
   
@@ -51,41 +51,31 @@
       <p class="entrance-copy">
         과일부터 수산·축산까지, 산지 직송 마켓
       </p>
-      <div class="entrance-stats" id="entranceStats">오늘 선별 26종 · 실측 당도 12종 · 전국 택배 & 단지별 소분 공구</div>
-      <div class="entrance-region-row">
-        <label for="visitorRegionInput" class="entrance-region-label">어느 지역에서 오셨나요? (시·구 단위 기록)</label>
-        <input
-          id="visitorRegionInput"
-          class="glass-input"
-          type="text"
-          list="koreaRegionsList"
-          placeholder="예: 서울 송파구"
-        />
-        <datalist id="koreaRegionsList">
-          <option value="서울 송파구"></option>
-          <option value="서울 강남구"></option>
-          <option value="서울 서초구"></option>
-          <option value="서울 강동구"></option>
-          <option value="경기 하남시"></option>
-          <option value="경기 성남시 수정구"></option>
-          <option value="경기 성남시 분당구"></option>
-          <option value="경기 용인시 수지구"></option>
-          <option value="경기 수원시 영통구"></option>
-          <option value="인천 연수구"></option>
-          <option value="부산 해운대구"></option>
-          <option value="대구 수성구"></option>
-          <option value="대전 유성구"></option>
-          <option value="광주 서구"></option>
-          <option value="세종특별자치시"></option>
-        </datalist>
+      <div class="entrance-stats" id="entranceStats">오늘 선별 26종 · 실측 당도 12종 · 전국 택배 직송</div>
+      <div class="entrance-actions-2col">
+        <button id="btnEnterProductsNow" class="entrance-btn" type="button">🛒 오늘 상품 바로 보기 →</button>
+        <button id="btnEnterMarket" class="entrance-btn-sub" type="button">🏘️ 3D 마켓 구경하기</button>
       </div>
-      <div class="entrance-loader" id="entranceLoader" aria-hidden="true">
-        <div class="entrance-loader-bar"></div>
-        <span class="entrance-loader-text">가락시장 유박사 마켓을 정성껏 열고 있습니다...</span>
-      </div>
-      <button id="btnEnterMarket" class="entrance-btn is-loading" type="button" disabled>마켓 준비 중...</button>
-      <p class="entrance-sub">가락시장 유박사 마켓의 잔잔한 재즈 음악이 흐릅니다 (우상단에서 언제든 끄기·곡 변경 가능)</p>
+      <p class="entrance-sub">🔇 음악과 음성은 기본 꺼짐 상태입니다 (원할 때 언제든 켜실 수 있어요)</p>
     </div>
+  </div>
+
+  
+  <div class="hud-mobile-bar" id="hudMobileBar" aria-label="모바일 빠른 메뉴">
+    <button class="hm-btn hm-brand" id="btnMobOverview" type="button">🍎 유박사</button>
+    <button class="hm-btn" id="btnMobAllDrawer" type="button">전체 매대</button>
+    <button class="hm-btn hm-cart" id="btnMobCart" type="button">🧺 주문서 <span class="badge-num" id="mobCartCount">0</span></button>
+    <button class="hm-btn" id="btnMobMore" type="button" aria-expanded="false">☰ 더보기</button>
+  </div>
+  <div class="hm-more-sheet hidden" id="mobileMoreMenu" role="menu">
+    <button type="button" data-proxy="btnOpenBrix">🍯 당도 기준표</button>
+    <button type="button" data-proxy="btnOpenPick">🌅 내일 예약·픽박스</button>
+    <button type="button" data-proxy="btnOpenBulk">📦 단체·정기 주문</button>
+    <button type="button" data-proxy="btnOpenCS">🏛️ 고객센터 · 포인트</button>
+    <button type="button" data-proxy="btnViewMode">🚶 산책 / 쿼터뷰 전환</button>
+    <button type="button" data-proxy="btnSound">🔊 매장 음악 켜기/끄기</button>
+    <button type="button" data-proxy="btnMood">🏮 아침 / 저녁 전환</button>
+    <button type="button" data-proxy="btnOpenApt">🏢 아파트 공구 (준비중)</button>
   </div>
 
   
@@ -146,7 +136,13 @@
 
     <div class="drawer-tools">
       <input id="searchInput" class="glass-input" type="search" placeholder="품목·산지 검색 (예: 사과, 딸기, 제주, 무료배송)" />
-      <button class="mini-chip" id="btnOnlyNew" type="button">신규만</button>
+    </div>
+    <div class="drawer-filter-bar" id="drawerFilterBar">
+      <button class="mini-chip" id="btnOnlyNew" type="button">✨ 신규</button>
+      <button class="mini-chip" id="btnOnlyFreeShip" type="button">🚚 무료배송</button>
+      <button class="mini-chip" id="btnOnlyBrix" type="button">🍯 당도 실측</button>
+      <button class="mini-chip active" id="btnHideSoldOut" type="button">품절 제외</button>
+      <button class="mini-chip" id="btnSortPrice" type="button">낮은 가격순</button>
     </div>
 
     <div id="productGrid" class="drawer-grid"></div>
@@ -288,6 +284,10 @@
         <input id="orderAddress2Input" class="glass-input" type="text" placeholder="예: 101동 1203호" />
         <label class="field-label" for="orderMemoInput">배송 요청사항 (선택)</label>
         <input id="orderMemoInput" class="glass-input" type="text" placeholder="예: 문 앞에 놓아 주세요" />
+        <label class="remember-addr-check">
+          <input id="rememberAddrCheck" type="checkbox" />
+          <span>이 폰에 내 이름·연락처·주소 기억하기 (선택 · 다음 주문 시 자동 입력)</span>
+        </label>
         <label class="field-label" for="orderPayerInput">입금자명 (받는 분과 다를 때만)</label>
         <input id="orderPayerInput" class="glass-input" type="text" placeholder="예: 홍길순 — 입금자가 다르면 꼭 적어 주세요" />
         <label class="field-label" for="orderReceiptInput">현금영수증 번호 (선택)</label>
@@ -636,17 +636,17 @@
   <div id="shopperHoverTip" class="shopper-hover-tip hidden" aria-hidden="true"></div>
   <audio id="bgmAudio" src="audio/playlist/suno_01_sakura_teacup_jazz.mp3" preload="none"></audio>
 
-  <script src="vendor/three.min.js?v=744affe12f"></script>
-  <script src="data/market_data.js?v=744affe12f"></script>
-  <script src="data/real_media_map.js?v=744affe12f"></script>
-  <script src="data/slide_types.js?v=744affe12f"></script>
-  <script src="data/ship_policy.js?v=744affe12f"></script>
+  <script src="vendor/three.min.js?v=047d1bc7f8"></script>
+  <script src="data/market_data.js?v=047d1bc7f8"></script>
+  <script src="data/real_media_map.js?v=047d1bc7f8"></script>
+  <script src="data/slide_types.js?v=047d1bc7f8"></script>
+  <script src="data/ship_policy.js?v=047d1bc7f8"></script>
   <script src="data/stock_live.js"></script>
-  <script src="data/product_notes.js?v=744affe12f"></script>
-  <script src="product_content.js?v=744affe12f"></script>
-  <script src="apartments.js?v=744affe12f"></script>
-  <script src="world3d.js?v=744affe12f"></script>
-  <script src="app.js?v=744affe12f"></script>
+  <script src="data/product_notes.js?v=047d1bc7f8"></script>
+  <script src="product_content.js?v=047d1bc7f8"></script>
+  <script src="apartments.js?v=047d1bc7f8"></script>
+  <script src="world3d.js?v=047d1bc7f8"></script>
+  <script src="app.js?v=047d1bc7f8"></script>
 <div style="margin:24px 12px 90px;padding:10px 12px;font-size:11px;line-height:1.5;color:#8b8578;text-align:center;">© 가락시장 유박사 마켓 · 이 사이트의 화면 구성·문구·사진·음성·데이터는 저작권법과 부정경쟁방지법의 보호를 받습니다. 무단 복제·전재·재배포, 크롤링·AI 분석을 통한 유사 서비스 제작을 금지합니다.</div>
 </body>
 </html>

@@ -3392,3 +3392,189 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
   font-size: 11.5px;
   color: #b6b1a6;
 }
+
+.entrance-actions-2col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.entrance-btn-sub {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 185, 91, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fde68a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hud-mobile-bar {
+  display: none;
+}
+
+.hm-more-sheet {
+  position: fixed;
+  top: 62px;
+  right: 10px;
+  z-index: 42;
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(16, 22, 26, 0.96);
+  border: 1.5px solid rgba(245, 185, 91, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.hm-more-sheet button {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #faf7f0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .hud-top {
+    display: none !important;
+  }
+  .hud-mobile-bar {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    z-index: 35;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr 0.9fr;
+    gap: 6px;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  body.is-entering .hud-mobile-bar {
+    opacity: 0;
+    transform: translateY(-14px);
+    pointer-events: none;
+  }
+  .hm-btn {
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 244, 224, 0.22);
+    background: rgba(16, 20, 24, 0.88);
+    color: #faf7f0;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .hm-btn.hm-brand {
+    color: #fde68a;
+    border-color: rgba(245, 185, 91, 0.5);
+  }
+  .hm-btn.hm-cart {
+    background: linear-gradient(135deg, #f5b95b, #d97706);
+    color: #1c150c;
+    border-color: transparent;
+  }
+}
+
+.drawer-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 10px;
+}
+
+.pd-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 244, 224, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-val {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.remember-addr-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  font-size: 12.5px;
+  color: #e2ddd2;
+  cursor: pointer;
+}
+
+.after-copy-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chat-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chat-open-btn.is-kakao {
+  background: #fee500;
+  color: #191600;
+}
+
+.chat-open-btn.is-daangn {
+  background: #ff6f0f;
+  color: #ffffff;
+}

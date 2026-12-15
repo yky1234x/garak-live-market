@@ -3601,3 +3601,10 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
 .pd-link-btn {
   white-space: nowrap;
 }
+
+.tag-free-ship {
+  background: #f5b95b !important;
+  color: #191600 !important;
+  border: 1px solid #fde68a !important;
+  font-weight: 800 !important;
+}

@@ -3179,15 +3179,16 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
 }
 
 .gal-voice-overlay {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  z-index: 6;
+  position: static;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 244, 224, 0.14);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  pointer-events: none;
+  gap: 6px;
 }
 
 .gal-voice-left {

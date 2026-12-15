@@ -3579,3 +3579,16 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
   background: #ff6f0f;
   color: #ffffff;
 }
+
+.live-feed {
+  bottom: 136px !important;
+  max-width: 280px !important;
+  z-index: 22 !important;
+}
+
+@media (max-width: 760px) {
+  .live-feed {
+    bottom: 132px !important;
+    max-width: calc(100vw - 170px) !important;
+  }
+}

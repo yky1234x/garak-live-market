@@ -1,1 +1,1 @@
-window.GARAK_STOCK_LIVE = {"checkedAt":"2026-12-26 18:00","mapSyncedAt":"2026-12-25 14:32","p":{}};
+window.GARAK_STOCK_LIVE = {"checkedAt":"2026-12-26 20:00","mapSyncedAt":"2026-12-25 14:32","p":{"pkg함양사과":{"5kg내외 · 18.20과":{"so":1,"pr":35700,"at":"2026-12-26 20:00"},"10kg내외 · 36.40과":{"so":1,"pr":62100,"at":"2026-12-26 20:00"}}}};

@@ -2866,7 +2866,7 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
     justify-content: center;
     overflow: visible;
   }
-  #visitorCountPill { display: none; }
+  #marketInfoPill { display: none; }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
@@ -2888,7 +2888,7 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
     padding: 5px 9px !important;
     line-height: 1.2;
   }
-  #visitorCountPill { display: none; }
+  #marketInfoPill { display: none; }
   .hud-bottom {
     bottom: 6px !important;
     left: 6px !important;
@@ -3571,4 +3571,15 @@ button.is-disabled, button:disabled.btn-gold { opacity: 0.45; cursor: not-allowe
   color: #191600 !important;
   border: 1px solid #fde68a !important;
   font-weight: 800 !important;
+}
+
+.cart-notice {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff4d6;
+  color: #3b2a05;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
 }
